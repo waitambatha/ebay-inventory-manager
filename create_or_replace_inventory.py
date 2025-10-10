@@ -1,3 +1,4 @@
+from token_utils import get_headers
 import requests
 from dotenv import load_dotenv
 import os
@@ -9,12 +10,14 @@ load_dotenv()
 # eBay API configuration
 BASE_URL = "https://api.sandbox.ebay.com/sell/inventory/v1"
 USER_TOKEN = os.getenv("EBAY_USER_TOKEN")
-HEADERS = {
-    "Authorization": f"Bearer {USER_TOKEN}",
-    "Content-Type": "application/json",
-    "Content-Language": "en-US"
-}
 
+# HEADERS = {
+#     "Authorization": f"Bearer {USER_TOKEN}",
+#     "Content-Type": "application/json",
+#     "Content-Language": "en-US"
+# }
+
+HEADERS = get_headers("config.json") 
 
 def create_or_replace_inventory_item(sku, payload):
     """
